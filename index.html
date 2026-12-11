@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriVision AI | Plant Disease Detection</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+    <a href="#" class="logo">
+        <span class="logo-icon">🌿</span>
+        <span>AgriVision<span class="logo-ai"> AI</span></span>
+    </a>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#features">Features</a>
+        <a href="#detect">Detect Disease</a>
+        <a href="#about">About</a>
+    </nav>
+
+    <a href="#detect" class="nav-btn">Get Started ↗</a>
+</header>
+
+<!-- HERO SECTION -->
+<section class="hero" id="home">
+    <div class="hero-content">
+        <div class="tag">✦ SMART FARMING WITH ARTIFICIAL INTELLIGENCE</div>
+
+        <h1>
+            Protect Your Crops.<br>
+            <span>Grow a Better Future.</span>
+        </h1>
+
+        <p>
+            Detect plant diseases instantly using AI.
+            Upload a leaf image, identify possible diseases
+            and get smart treatment recommendations.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#detect" class="primary-btn">🔍 Detect Disease</a>
+            <a href="#features" class="secondary-btn">Explore Features →</a>
+        </div>
+
+        <div class="hero-stats">
+            <div>
+                <h2>3+</h2>
+                <p>Crop Categories</p>
+            </div>
+            <div>
+                <h2>AI</h2>
+                <p>Powered Detection</p>
+            </div>
+            <div>
+                <h2>24/7</h2>
+                <p>Access Anywhere</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="hero-image">
+        <div class="image-glow"></div>
+        <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=900"
+             alt="Green agricultural farm">
+        <div class="floating-card">
+            <span>🌱</span>
+            <div>
+                <strong>Smart Agriculture</strong>
+                <small>Technology for healthy crops</small>
+            </div>
+        </div>
+        <div class="floating-badge">✦ AI Powered</div>
+    </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features section" id="features">
+    <div class="section-heading">
+        <span class="tag">OUR FEATURES</span>
+        <h2>Smart Solutions for <span>Healthy Crops</span></h2>
+        <p>Technology that helps farmers protect their plants.</p>
+    </div>
+
+    <div class="feature-grid">
+        <div class="feature-card">
+            <div class="feature-icon">🤖</div>
+            <h3>AI Disease Detection</h3>
+            <p>Analyze leaf images using artificial intelligence to identify possible plant diseases.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">🌿</div>
+            <h3>Health Monitoring</h3>
+            <p>Check whether your uploaded plant leaf appears healthy or shows disease symptoms.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">💊</div>
+            <h3>Smart Treatment</h3>
+            <p>Get useful disease information, prevention tips and suggested next steps.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">🌦️</div>
+            <h3>Weather Awareness</h3>
+            <p>Explore weather-related plant disease risk information.</p>
+        </div>
+    </div>
+</section>
+
+<!-- DETECTION SECTION -->
+<section class="detect-section section" id="detect">
+    <div class="section-heading">
+        <span class="tag">AI PLANT SCANNER</span>
+        <h2>Detect Plant <span>Disease</span></h2>
+        <p>Choose your crop and upload a clear leaf image.</p>
+    </div>
+
+    <div class="scanner-card">
+
+        <div class="step-title">
+            <span class="step-number">01</span>
+            <div>
+                <h3>Select Your Crop</h3>
+                <p>Choose the plant you want to examine.</p>
+            </div>
+        </div>
+
+        <div class="crop-grid">
+            <button class="crop-card active" data-crop="Tomato">
+                <span class="crop-emoji">🍅</span>
+                <strong>Tomato</strong>
+                <small>Tomato Plant</small>
+            </button>
+
+            <button class="crop-card" data-crop="Potato">
+                <span class="crop-emoji">🥔</span>
+                <strong>Potato</strong>
+                <small>Potato Plant</small>
+            </button>
+
+            <button class="crop-card" data-crop="Corn">
+                <span class="crop-emoji">🌽</span>
+                <strong>Corn</strong>
+                <small>Maize Plant</small>
+            </button>
+        </div>
+
+        <div class="step-title upload-title">
+            <span class="step-number">02</span>
+            <div>
+                <h3>Upload Leaf Image</h3>
+                <p>Choose a clear image of the plant leaf.</p>
+            </div>
+        </div>
+
+        <label class="upload-box" for="leafInput" id="uploadBox">
+            <div id="uploadContent">
+                <div class="upload-icon">📸</div>
+                <h3>Drop your leaf image here</h3>
+                <p>or <span>browse files</span> from your device</p>
+                <small>Supported formats: JPG, JPEG, PNG, WEBP</small>
+            </div>
+            <img id="previewImage" alt="Selected leaf preview">
+        </label>
+
+        <input type="file" id="leafInput"
+               accept="image/jpeg,image/png,image/webp"
+               hidden>
+
+        <button class="detect-btn" id="detectBtn">
+            🔍 Analyze Plant Leaf
+        </button>
+
+        <p class="upload-message" id="message">
+            Select a crop and upload an image to continue.
+        </p>
+
+        <div class="result-box" id="resultBox">
+            <div class="result-icon">✨</div>
+            <h3>Plant Disease Detection Result</h3>
+            <p id="resultMessage">
+                Your image preview is ready. AI detection will be
+                activated after connecting the Python model.
+            </p>
+            <div id="diseaseDetails"
+                 style="white-space: pre-line;
+                        text-align: left;
+                        line-height: 1.8;
+                        margin-top: 20px;">
+            </div>
+            <span class="demo-label">AI ANALYSIS COMPLETED SUCCESSFULLY</span>
+        </div>
+
+    </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-section section">
+    <div class="section-heading">
+        <span class="tag">SIMPLE PROCESS</span>
+        <h2>How It <span>Works</span></h2>
+        <p>Three simple steps to begin your plant health check.</p>
+    </div>
+
+    <div class="how-grid">
+        <div class="how-card">
+            <div class="how-icon">📷</div>
+            <span>01</span>
+            <h3>Upload Image</h3>
+            <p>Select a leaf image from your device.</p>
+        </div>
+
+        <div class="how-card">
+            <div class="how-icon">🧠</div>
+            <span>02</span>
+            <h3>AI Analysis</h3>
+            <p>Our AI model will examine the leaf image.</p>
+        </div>
+
+        <div class="how-card">
+            <div class="how-icon">🌱</div>
+            <span>03</span>
+            <h3>Get Results</h3>
+            <p>View the predicted disease and useful recommendations.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section section" id="about">
+    <div class="about-content">
+        <span class="tag">ABOUT OUR PROJECT</span>
+        <h2>Technology Meets <span>Agriculture</span></h2>
+        <p>
+            AgriVision AI is an intelligent plant disease detection
+            platform designed to support farmers using artificial
+            intelligence and image processing.
+        </p>
+        <p>
+            Our goal is to make plant health information easier to
+            access and help farmers take timely action.
+        </p>
+        <a href="#detect" class="primary-btn">Try Plant Scanner →</a>
+    </div>
+
+    <div class="about-visual">
+        <div class="about-circle">🌍</div>
+        <div class="about-leaf">🌿</div>
+        <div class="about-caption">
+            <strong>Smart Farming</strong>
+            <small>A healthier agricultural future</small>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <a href="#" class="logo">
+        <span class="logo-icon">🌿</span>
+        <span>AgriVision<span class="logo-ai"> AI</span></span>
+    </a>
+    <p>Empowering farmers through Artificial Intelligence.</p>
+    <small>© 2026 AgriVision AI | College Project</small>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
